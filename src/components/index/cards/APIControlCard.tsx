@@ -50,7 +50,7 @@ export default function APIControlCard() {
           />
         </APIController>
         <APIController apiSpec={apiList.get("unlinkRichMenuToUsers")} {...menuContext}>
-        <TextField
+          <TextField
             label="ユーザーID (改行区切りで複数指定可能)"
             multiline
             rows={3}

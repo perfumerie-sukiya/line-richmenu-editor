@@ -3,7 +3,10 @@
 
 import withPWA from "next-pwa";
 
-export default withPWA({ dest: "public" })({
-  eslint: { ignoreDuringBuilds: true },
-  serverRuntimeConfig: { GTM_ID: process.env.GTM_ID || "GTM_ID" }
+export default withPWA({
+  dest: "public",
+  // Next.js emits this internal manifest without a public URL.
+  buildExcludes: [/^dynamic-css-manifest\.json$/]
+})({
+  output: process.env.LINE_EDITOR_STATIC_EXPORT === "1" ? "export" : undefined
 });

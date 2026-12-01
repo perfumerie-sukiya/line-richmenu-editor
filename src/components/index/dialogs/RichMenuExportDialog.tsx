@@ -14,8 +14,7 @@ import * as zip from "@zip.js/zip.js";
 
 import richMenuDatabase from "databases/RichMenu";
 
-import type { RichMenuResponse } from "@line/bot-sdk";
-import type { StoredRichMenu } from "types/RichMenu";
+import type { RichMenu, StoredRichMenu } from "types/RichMenu";
 
 export default function RichMenuExportDialog(
   { richMenuId, isDialogOpen, setIsDialogOpen, handleMenuClose: handleMenuClose }:
@@ -78,7 +77,7 @@ export default function RichMenuExportDialog(
         <Button onClick={() => { setIsDialogOpen(false); handleMenuClose(); }} variant="text">キャンセル</Button>
         <Button onClick={async () => {
           const files: Record<string, string> = {};
-          const richMenuBody: Partial<RichMenuResponse> = { ...richMenuToExport.menu };
+          const richMenuBody: RichMenu & { richMenuId?: string } = { ...richMenuToExport.menu };
           const downloadLink = document.createElement("a");
 
           if (richMenuToExport.richMenuId.startsWith("richmenu-")) richMenuBody.richMenuId = richMenuToExport.richMenuId;
