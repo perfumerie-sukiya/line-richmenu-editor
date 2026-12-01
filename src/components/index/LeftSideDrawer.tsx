@@ -37,8 +37,10 @@ import RichMenuDeleteDialog from "./dialogs/RichMenuDeleteDialog";
 import RichMenuExportDialog from "./dialogs/RichMenuExportDialog";
 import RichMenuImportDialog from "./dialogs/RichMenuImportDialog";
 
-import type { RichMenuResponse } from "@line/bot-sdk";
 import type { BotAccount } from "contexts/BotAccountContext";
+import type { RichMenu } from "types/RichMenu";
+
+type LocalRichMenu = RichMenu & { richMenuId: string };
 
 export default function LeftSideDrawer(
   { setIsBotSettingsDialogOpen }: { setIsBotSettingsDialogOpen: React.Dispatch<React.SetStateAction<boolean>> }
@@ -82,7 +84,7 @@ export default function LeftSideDrawer(
   const handleMenuClose = () => {
     setContextMenu(null);
   };
-  const [accounts, setAccounts] = useState<(Weaken<BotAccount, "richMenus"> & { isOpen: boolean, richMenus: RichMenuResponse[] })[]>([]);
+  const [accounts, setAccounts] = useState<(Weaken<BotAccount, "richMenus"> & { isOpen: boolean, richMenus: LocalRichMenu[] })[]>([]);
   useEffect(() => {
     (async () => {
       const accounts = await botAccountDatabase.accounts.toArray();
@@ -109,7 +111,7 @@ export default function LeftSideDrawer(
         ...account,
         isOpen: (accounts[i]?.isOpen || account.richMenus.includes(editingRichMenuId)),
         richMenus: (await richMenuDatabase.menus.where("richMenuId").anyOf(account.richMenus).toArray())
-          .map(({ richMenuId, menu }): RichMenuResponse => ({ ...menu, richMenuId }))
+          .map(({ richMenuId, menu }): LocalRichMenu => ({ ...menu, richMenuId }))
           .sort(({ richMenuId: a }, { richMenuId: b }) => (
             account.richMenus.indexOf(a) - account.richMenus.indexOf(b)
           ))

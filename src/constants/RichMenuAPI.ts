@@ -93,7 +93,7 @@ export const apiList = new APIList([
     description: "リッチメニューを個別に指定していないすべてのユーザーからの表示を解除",
     endpoints: ["DELETE https://api.line.me/v2/bot/user/all/richmenu"],
     validateParams: () => ({ isSucceeded: true, messages: [] }),
-    callAPI: async (channelAccessToken) => {
+    callAPI: async channelAccessToken => {
       const responses: APIResponse[] = [];
       const unsetRichMenuAsDefaultResponse = await axios.delete(`/api/line?target=api.line.me/v2/bot/user/all/richmenu`, authHeader(channelAccessToken)).catch(({ response }: AxiosError<unknown>) => response);
       responses.push({ label: "リッチメニュー設定API", endpoint: `https://api.line.me/v2/bot/user/all/richmenu`, status: unsetRichMenuAsDefaultResponse.status, result: JSON.stringify(unsetRichMenuAsDefaultResponse.data) });
