@@ -1,4 +1,4 @@
 # LINE リッチメニューエディタ
 
 LINE公式アカウントのトーク画面下部に表示される、リッチメニューを作成するツールです。GUI・コードの両方で直感的に編集でき、アップロードまで一貫して行うことができます。
-<!-- Vercel Preview integration verification on this branch only. -->
+<!-- Vercel Preview verification after reconnecting the Git repository. -->
