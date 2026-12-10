@@ -1,4 +1,6 @@
-import type { Area as Bounds, Action as ActionBase, PostbackAction as PostbackActionBase, RichMenu as RichMenuBase, Size } from "@line/bot-sdk";
+import type { messagingApi } from "@line/bot-sdk";
+
+type Size = Required<messagingApi.RichMenuSize>;
 
 export type ActionType = "postback" | "message" | "uri" | "datetimepicker" | "richmenuswitch"
 export type ActionPropKey = "label" | "data" | "displayText" | "text" | "inputOption" | "fillInText" | "uri" | "mode" | "initial" | "max" | "min" | "richMenuAliasId";
@@ -10,24 +12,18 @@ export type MenuImage = {
   image?: HTMLImageElement,
 }
 
-export declare type PostbackAction = {
-  type: "postback";
-  data: string;
-  text?: string;
-  displayText?: string;
-  inputOption?: "closeRichMenu" | "openRichMenu" | "openKeyboard" | "openVoice";
-  fillInText?: string;
-};
-export type Action = (Exclude<ActionBase, PostbackActionBase> | ActionBase<PostbackAction> | { type: "" }) & {
-  label?: string;
-};
+export type PostbackAction = messagingApi.PostbackAction & { data: string };
+export type Action = { type?: messagingApi.Action["type"] | "" } & Partial<Record<ActionPropKey, string>>;
 
 export type Area = {
-  bounds: Bounds;
-  action: Partial<Action>
+  bounds: Required<messagingApi.RichMenuBounds>;
+  action: Action
 };
 
-export type RichMenu = Weaken<RichMenuBase, "areas"> & { areas?: Partial<Area>[] };
+export type RichMenu = Omit<messagingApi.RichMenuResponse, "richMenuId" | "size" | "areas"> & {
+  size: Size;
+  areas?: Area[];
+};
 
 export type EditingRichMenuContextType = {
   richMenuId: string | "DELETED",

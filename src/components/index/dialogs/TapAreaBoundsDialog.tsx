@@ -44,14 +44,13 @@ export default function TapAreaBoundsDialog(
   const detectAreaRangeError = () => {
     const newBoundsRangeError = [...boundsRangeError];
     const numBounds = bounds as number[];
-    bounds.forEach((value, index) => {
-      if (index >= 4) return;
+    numBounds.slice(0, 4).forEach((value, index) => {
       const minValue = [0, 0, 0, 0] as number[];
       const maxValue = [
         menuImage?.image.width ?? 0,
         menuImage?.image.height ?? 0,
-        menuImage?.image.width - numBounds[0] ?? 0,
-        menuImage?.image.height - numBounds[1] ?? 0
+        (menuImage?.image.width ?? 0) - numBounds[0],
+        (menuImage?.image.height ?? 0) - numBounds[1]
       ] as number[];
       if (maxValue[index] < value) {
         newBoundsRangeError[index] = {
